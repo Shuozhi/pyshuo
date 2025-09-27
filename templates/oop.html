@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOP 技术总结 - pyshuo.com</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f6ece7 0%, #f3e6e1 100%);
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Inter', 'Noto Sans SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        /* 顶部任务栏样式 */
+        .topbar-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            padding: 20px 40px;
+            box-shadow: 0 2px 20px rgba(180, 140, 140, 0.15);
+            border-bottom: 2px solid #e8d6d0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .topbar-left {
+            display: flex;
+            align-items: center;
+        }
+        
+        .topbar {
+            display: flex;
+            align-items: center;
+        }
+        
+        .top-btn {
+            background: #b48a78;
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 18px;
+            font-size: 1rem;
+            text-decoration: none;
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(180, 140, 140, 0.10);
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-right: 15px;
+        }
+        
+        .top-btn:hover {
+            background: #7a4c2f;
+        }
+        
+        /* 下拉菜单样式 */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .dropdown-btn {
+            margin-right: 15px;
+        }
+        
+        .dropdown-content {
+            display: block !important;
+            position: absolute;
+            background: rgba(255,255,255,0.98);
+            min-width: 160px;
+            box-shadow: 0 8px 32px rgba(180, 140, 140, 0.15);
+            border: 2px solid #e8d6d0;
+            border-radius: 12px;
+            z-index: 1001;
+            top: 100%;
+            left: 0;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .dropdown-content a {
+            color: #b48a78;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            font-weight: 500;
+            transition: background 0.2s;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown-content a:hover {
+            background: #f8f4f2;
+            color: #7a4c2f;
+        }
+        
+      
+        
+        .logo {
+            color: #b48a78;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .welcome-text {
+            color: #b48a78;
+            font-size: 1.1rem;
+        }
+        
+        .logout-btn {
+            background: #b48a78;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        
+        .logout-btn:hover {
+            background: #7a4c2f;
+        }
+        
+        /* 内容区域样式 */
+        .content-container {
+            margin-top: 100px;
+            padding: 20px;
+            min-height: calc(100vh - 100px);
+        }
+        
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .page-header {
+            background: rgba(255,255,255,0.97);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(180, 140, 140, 0.10);
+            border: 2px solid #e8d6d0;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .page-title {
+            color: #b48a78;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            font-weight: 700;
+        }
+        
+        .page-subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .blog-content {
+            background: rgba(255,255,255,0.97);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(180, 140, 140, 0.10);
+            border: 2px solid #e8d6d0;
+            margin-bottom: 30px;
+        }
+        
+        .blog-section {
+            margin-bottom: 40px;
+        }
+        
+        .blog-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .section-title {
+            color: #b48a78;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            font-weight: 600;
+            border-bottom: 2px solid #e8d6d0;
+            padding-bottom: 10px;
+        }
+        
+        .section-content {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .code-example {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        
+        .highlight-title {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .concept-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .concept-list li {
+            background: #f8f4f2;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #b48a78;
+        }
+        
+        .concept-list strong {
+            color: #b48a78;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部任务栏 -->
+    <div class="topbar-container">
+        <div class="topbar-left">
+            <div class="dropdown">
+                <button class="top-btn dropdown-btn">首页</button>
+                <div class="dropdown-content">
+                    <a href="/">网站主页</a>
+                    <a href="/oop">OOP</a>
+                    <a href="/memory">内存理解</a>
+                </div>
+            </div>
+            <button class="top-btn" onclick="window.location.href='/features'">功能特性</button>
+            <button class="top-btn" onclick="window.location.href='/about'">关于我们</button>
+        </div>
+        <a href="/" class="logo">pyshuo.com</a>
+        <div class="topbar">
+            <span class="welcome-text">欢迎，{{ user.username if user else '访客' }}！</span>
+            {% if user %}
+                <a href="/logout" class="logout-btn">退出登录</a>
+            {% else %}
+                <button class="top-btn" onclick="window.location.href='/'">登录</button>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- 内容区域 -->
+    <div class="content-container">
+        <div class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">面向对象编程 (OOP) 技术总结</h1>
+                <p class="page-subtitle">深入理解面向对象编程的核心概念和实践应用</p>
+            </div>
+            
+            <div class="blog-content">
+                <div class="blog-section">
+                    <h2 class="section-title">1. 面向对象编程的核心概念</h2>
+                    <div class="section-content">
+                        <p>面向对象编程是一种编程范式，它将数据和操作数据的方法组织在一起，形成对象。OOP的核心概念包括：</p>
+                        
+                        <ul class="concept-list">
+                            <li><strong>封装 (Encapsulation)</strong>：将数据和方法封装在类中，隐藏内部实现细节</li>
+                            <li><strong>继承 (Inheritance)</strong>：子类可以继承父类的属性和方法，实现代码重用</li>
+                            <li><strong>多态 (Polymorphism)</strong>：同一个接口可以有多种不同的实现方式</li>
+                            <li><strong>抽象 (Abstraction)</strong>：提取共同特征，忽略非本质细节</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="blog-section">
+                    <h2 class="section-title">2. 类的定义和实例化</h2>
+                    <div class="section-content">
+                        <p>类是对象的模板，定义了对象的属性和方法。在Python中，类的定义如下：</p>
+                        
+                        <div class="code-example">
+class Person:
+    def __init__(self, name, age):
+        self.name = name  # 实例属性
+        self.age = age
+    
+    def introduce(self):  # 实例方法
+        return f"我叫{self.name}，今年{self.age}岁"
+
+# 创建对象实例
+person1 = Person("张三", 25)
+print(person1.introduce())  # 输出：我叫张三，今年25岁
+                        </div>
+                        
+                        <div class="highlight">
+                            <div class="highlight-title">💡 关键点：</div>
+                            <p><code>__init__</code> 方法是构造器，在创建对象时自动调用。<code>self</code> 参数代表对象本身，用于访问对象的属性和方法。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="blog-section">
+                    <h2 class="section-title">3. 继承和多态</h2>
+                    <div class="section-content">
+                        <p>继承允许我们创建基于现有类的新类，实现代码重用和层次结构：</p>
+                        
+                        <div class="code-example">
+class Animal:
+    def __init__(self, name):
+        self.name = name
+    
+    def speak(self):
+        pass  # 抽象方法
+
+class Dog(Animal):
+    def speak(self):
+        return f"{self.name}说：汪汪！"
+
+class Cat(Animal):
+    def speak(self):
+        return f"{self.name}说：喵喵！"
+
+# 多态示例
+def animal_speak(animal):
+    print(animal.speak())
+
+dog = Dog("小黑")
+cat = Cat("小白")
+animal_speak(dog)  # 输出：小黑说：汪汪！
+animal_speak(cat)  # 输出：小白说：喵喵！
+                        </div>
+                        
+                        <p>这个例子展示了多态性：不同的对象对同一个方法调用有不同的响应，但都遵循相同的接口。</p>
+                    </div>
+                </div>
+                
+                <div class="blog-section">
+                    <h2 class="section-title">4. 封装和访问控制</h2>
+                    <div class="section-content">
+                        <p>封装是OOP的重要特性，它隐藏了对象的内部状态，只通过公共接口进行访问：</p>
+                        
+                        <div class="code-example">
+class BankAccount:
+    def __init__(self, account_number, balance):
+        self.__account_number = account_number  # 私有属性
+        self.__balance = balance
+    
+    def get_balance(self):  # 公共方法
+        return self.__balance
+    
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+            return True
+        return False
+    
+    def withdraw(self, amount):
+        if 0 < amount <= self.__balance:
+            self.__balance -= amount
+            return True
+        return False
+
+account = BankAccount("12345", 1000)
+print(account.get_balance())  # 1000
+account.deposit(500)          # 存款成功
+print(account.get_balance())  # 1500
+# account.__balance = 2000    # 错误！无法直接访问私有属性
+                        </div>
+                        
+                        <div class="highlight">
+                            <div class="highlight-title">🔒 封装的好处：</div>
+                            <p>1. 数据隐藏：外部无法直接修改对象的内部状态<br>
+                            2. 数据验证：可以在方法中添加验证逻辑<br>
+                            3. 接口稳定：内部实现可以改变，但公共接口保持不变</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="blog-section">
+                    <h2 class="section-title">5. 设计原则和最佳实践</h2>
+                    <div class="section-content">
+                        <p>在OOP设计中，遵循一些基本原则可以帮助我们写出更好的代码：</p>
+                        
+                        <ul class="concept-list">
+                            <li><strong>单一职责原则 (SRP)</strong>：一个类应该只有一个改变的理由</li>
+                            <li><strong>开闭原则 (OCP)</strong>：对扩展开放，对修改关闭</li>
+                            <li><strong>里氏替换原则 (LSP)</strong>：子类对象应该能够替换父类对象</li>
+                            <li><strong>接口隔离原则 (ISP)</strong>：客户端不应该依赖它不使用的接口</li>
+                            <li><strong>依赖倒置原则 (DIP)</strong>：高层模块不应该依赖低层模块，都应该依赖抽象</li>
+                        </ul>
+                        
+                        <p>这些原则帮助我们设计出更加灵活、可维护和可扩展的代码结构。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - pyshuo.com</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f6ece7 0%, #f3e6e1 100%);
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'ZCOOL XiaoWei', 'Playfair Display', 'Microsoft YaHei', serif;
+        }
+        
+        /* 顶部任务栏样式 */
+        .topbar-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            padding: 20px 40px;
+            box-shadow: 0 2px 20px rgba(180, 140, 140, 0.15);
+            border-bottom: 2px solid #e8d6d0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .topbar-left {
+            display: flex;
+            align-items: center;
+        }
+        
+        .topbar {
+            display: flex;
+            align-items: center;
+        }
+        
+        .top-btn {
+            background: #b48a78;
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 18px;
+            font-size: 1rem;
+            text-decoration: none;
+            font-family: 'Playfair Display', 'ZCOOL XiaoWei', serif;
+            box-shadow: 0 2px 8px rgba(180, 140, 140, 0.10);
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-right: 15px;
+        }
+        
+        .top-btn:hover {
+            background: #7a4c2f;
+        }
+        
+        .logo {
+            color: #b48a78;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .welcome-text {
+            color: #b48a78;
+            font-size: 1.1rem;
+        }
+        
+        .logout-btn {
+            background: #b48a78;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        
+        .logout-btn:hover {
+            background: #7a4c2f;
+        }
+        
+        /* 内容区域样式 */
+        .content-container {
+            margin-top: 100px;
+            padding: 20px;
+            min-height: calc(100vh - 100px);
+        }
+        
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .hero-section {
+            background: rgba(255,255,255,0.97);
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(180, 140, 140, 0.10);
+            border: 2px solid #e8d6d0;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(180, 140, 140, 0.05), transparent);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            color: #b48a78;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', 'ZCOOL XiaoWei', serif;
+        }
+        
+        .hero-subtitle {
+            color: #666;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .hero-description {
+            color: #888;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .about-card {
+            background: rgba(255,255,255,0.97);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(180, 140, 140, 0.10);
+            border: 2px solid #e8d6d0;
+            text-align: left;
+        }
+        
+        .about-card h3 {
+            color: #b48a78;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', 'ZCOOL XiaoWei', serif;
+        }
+        
+        .about-card p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .about-card ul {
+            color: #666;
+            line-height: 1.8;
+            padding-left: 20px;
+        }
+        
+        .about-card li {
+            margin-bottom: 8px;
+        }
+        
+        .team-section {
+            background: rgba(255,255,255,0.97);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(180, 140, 140, 0.10);
+            border: 2px solid #e8d6d0;
+            text-align: center;
+        }
+        
+        .team-title {
+            color: #b48a78;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            font-family: 'Playfair Display', 'ZCOOL XiaoWei', serif;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            background: #f8f4f2;
+            padding: 30px 20px;
+            border-radius: 15px;
+            border: 1px solid #e8d6d0;
+            transition: transform 0.2s;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+        
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            background: #b48a78;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .member-name {
+            color: #b48a78;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .member-role {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .contact-section {
+            background: rgba(255,255,255,0.97);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(180, 140, 140, 0.10);
+            border: 2px solid #e8d6d0;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .contact-title {
+            color: #b48a78;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-family: 'Playfair Display', 'ZCOOL XiaoWei', serif;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .contact-item {
+            padding: 20px;
+            background: #f8f4f2;
+            border-radius: 15px;
+            border: 1px solid #e8d6d0;
+        }
+        
+        .contact-icon {
+            font-size: 2rem;
+            color: #b48a78;
+            margin-bottom: 15px;
+        }
+        
+        .contact-label {
+            color: #b48a78;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .contact-value {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部任务栏 -->
+    <div class="topbar-container">
+        <div class="topbar-left">
+            <button class="top-btn" onclick="window.location.href='/'">网站主页</button>
+            <button class="top-btn" onclick="window.location.href='/features'">功能特性</button>
+            <button class="top-btn" onclick="window.location.href='/about'">关于我们</button>
+        </div>
+        <a href="/" class="logo">pyshuo.com</a>
+        <div class="topbar">
+            <span class="welcome-text">欢迎，{{ user.username if user else '访客' }}！</span>
+            {% if user %}
+                <a href="/logout" class="logout-btn">退出登录</a>
+            {% else %}
+                <button class="top-btn" onclick="window.location.href='/'">登录</button>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- 内容区域 -->
+    <div class="content-container">
+        <div class="main-content">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">关于 pyshuo.com</h1>
+                    <p class="hero-subtitle">我们致力于为用户提供最优质的Web应用体验</p>
+                    <p class="hero-description">
+                        pyshuo.com是一个现代化的Web应用平台，采用最新的技术栈和设计理念，
+                        为用户提供安全、高效、美观的在线服务。我们的团队由经验丰富的开发者组成，
+                        专注于创造卓越的用户体验。
+                    </p>
+                </div>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>我们的使命</h3>
+                    <p>
+                        通过技术创新和用户导向的设计，为用户提供简单易用、功能强大的Web应用。
+                        我们相信技术应该服务于人类，让复杂的事情变得简单。
+                    </p>
+                    <ul>
+                        <li>提供直观的用户界面</li>
+                        <li>确保系统安全可靠</li>
+                        <li>持续优化用户体验</li>
+                        <li>支持多平台访问</li>
+                    </ul>
+                </div>
+                
+                <div class="about-card">
+                    <h3>我们的愿景</h3>
+                    <p>
+                        成为用户最信赖的Web应用平台，通过持续的技术创新和用户反馈，
+                        不断改进我们的产品和服务，为用户创造更大的价值。
+                    </p>
+                    <ul>
+                        <li>技术领先的解决方案</li>
+                        <li>用户至上的服务理念</li>
+                        <li>持续创新的发展动力</li>
+                        <li>开放合作的生态体系</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="team-section">
+                <h2 class="team-title">我们的团队</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">L</div>
+                        <div class="member-name">李开发</div>
+                        <div class="member-role">首席开发工程师</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">S</div>
+                        <div class="member-name">孙设计</div>
+                        <div class="member-role">UI/UX设计师</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">Z</div>
+                        <div class="member-name">张运维</div>
+                        <div class="member-role">系统运维工程师</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">W</div>
+                        <div class="member-name">王测试</div>
+                        <div class="member-role">质量保证工程师</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-section">
+                <h2 class="contact-title">联系我们</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-label">邮箱</div>
+                        <div class="contact-value">contact@pyshuo.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <div class="contact-label">网站</div>
+                        <div class="contact-value">www.pyshuo.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-label">电话</div>
+                        <div class="contact-value">+86 400-123-4567</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-label">地址</div>
+                        <div class="contact-value">北京市朝阳区科技园区</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

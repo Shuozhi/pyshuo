@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>功能特性 - pyshuo.com</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f6ece7 0%, #f3e6e1 100%);
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'ZCOOL XiaoWei', 'Playfair Display', 'Microsoft YaHei', serif;
+        }
+        
+        /* 顶部任务栏样式 */
+        .topbar-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            padding: 20px 40px;
+            box-shadow: 0 2px 20px rgba(180, 140, 140, 0.15);
+            border-bottom: 2px solid #e8d6d0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .topbar-left {
+            display: flex;
+            align-items: center;
+        }
+        
+        .topbar {
+            display: flex;
+            align-items: center;
+        }
+        
+        .top-btn {
+            background: #b48a78;
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 18px;
+            font-size: 1rem;
+            text-decoration: none;
+            font-family: 'Playfair Display', 'ZCOOL XiaoWei', serif;
+            box-shadow: 0 2px 8px rgba(180, 140, 140, 0.10);
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-right: 15px;
+        }
+        
+        .top-btn:hover {
+            background: #7a4c2f;
+        }
+        
+        .logo {
+            color: #b48a78;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .welcome-text {
+            color: #b48a78;
+            font-size: 1.1rem;
+        }
+        
+        .logout-btn {
+            background: #b48a78;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        
+        .logout-btn:hover {
+            background: #7a4c2f;
+        }
+        
+        /* 内容区域样式 */
+        .content-container {
+            margin-top: 100px;
+            padding: 20px;
+            min-height: calc(100vh - 100px);
+        }
+        
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .page-header {
+            background: rgba(255,255,255,0.97);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(180, 140, 140, 0.10);
+            border: 2px solid #e8d6d0;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .page-title {
+            color: #b48a78;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', 'ZCOOL XiaoWei', serif;
+        }
+        
+        .page-subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            background: rgba(255,255,255,0.97);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(180, 140, 140, 0.10);
+            border: 2px solid #e8d6d0;
+            text-align: left;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(180, 140, 140, 0.15);
+        }
+        
+        .feature-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #b48a78;
+            margin-right: 20px;
+        }
+        
+        .feature-title {
+            color: #b48a78;
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', 'ZCOOL XiaoWei', serif;
+        }
+        
+        .feature-content {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .feature-list li {
+            color: #666;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .feature-list li:before {
+            content: '✓';
+            color: #b48a78;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .tech-section {
+            background: rgba(255,255,255,0.97);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(180, 140, 140, 0.10);
+            border: 2px solid #e8d6d0;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .tech-title {
+            color: #b48a78;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-family: 'Playfair Display', 'ZCOOL XiaoWei', serif;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        
+        .tech-item {
+            background: #f8f4f2;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #e8d6d0;
+            transition: transform 0.2s;
+        }
+        
+        .tech-item:hover {
+            transform: translateY(-3px);
+        }
+        
+        .tech-name {
+            color: #b48a78;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部任务栏 -->
+    <div class="topbar-container">
+        <div class="topbar-left">
+            <button class="top-btn" onclick="window.location.href='/'">网站主页</button>
+            <button class="top-btn" onclick="window.location.href='/features'">功能特性</button>
+            <button class="top-btn" onclick="window.location.href='/about'">关于我们</button>
+        </div>
+        <a href="/" class="logo">pyshuo.com</a>
+        <div class="topbar">
+            <span class="welcome-text">欢迎，{{ user.username if user else '访客' }}！</span>
+            {% if user %}
+                <a href="/logout" class="logout-btn">退出登录</a>
+            {% else %}
+                <button class="top-btn" onclick="window.location.href='/'">登录</button>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- 内容区域 -->
+    <div class="content-container">
+        <div class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">功能特性</h1>
+                <p class="page-subtitle">探索pyshuo.com的强大功能和先进技术</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🚀</div>
+                        <h3 class="feature-title">高性能架构</h3>
+                    </div>
+                    <p class="feature-content">
+                        采用现代化的Web技术栈，确保快速响应和优秀的用户体验。
+                    </p>
+                    <ul class="feature-list">
+                        <li>Flask后端框架</li>
+                        <li>PostgreSQL数据库</li>
+                        <li>响应式前端设计</li>
+                        <li>RESTful API接口</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🔐</div>
+                        <h3 class="feature-title">安全认证系统</h3>
+                    </div>
+                    <p class="feature-content">
+                        完善的用户认证和授权机制，保护用户账户安全。
+                    </p>
+                    <ul class="feature-list">
+                        <li>用户注册登录</li>
+                        <li>会话管理</li>
+                        <li>权限控制</li>
+                        <li>安全防护</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">📱</div>
+                        <h3 class="feature-title">响应式设计</h3>
+                    </div>
+                    <p class="feature-content">
+                        支持各种设备和屏幕尺寸，提供一致的用户体验。
+                    </p>
+                    <ul class="feature-list">
+                        <li>移动端适配</li>
+                        <li>平板端优化</li>
+                        <li>桌面端体验</li>
+                        <li>触摸友好</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🎨</div>
+                        <h3 class="feature-title">美观界面</h3>
+                    </div>
+                    <p class="feature-content">
+                        精心设计的用户界面，提供优雅的视觉体验。
+                    </p>
+                    <ul class="feature-list">
+                        <li>现代设计风格</li>
+                        <li>优雅色彩搭配</li>
+                        <li>流畅动画效果</li>
+                        <li>直观操作体验</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">⚡</div>
+                        <h3 class="feature-title">快速部署</h3>
+                    </div>
+                    <p class="feature-content">
+                        简化的部署流程，快速上线和更新。
+                    </p>
+                    <ul class="feature-list">
+                        <li>一键部署</li>
+                        <li>自动更新</li>
+                        <li>版本管理</li>
+                        <li>监控告警</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🔧</div>
+                        <h3 class="feature-title">易于维护</h3>
+                    </div>
+                    <p class="feature-content">
+                        清晰的代码结构和完善的文档，便于维护和扩展。
+                    </p>
+                    <ul class="feature-list">
+                        <li>模块化架构</li>
+                        <li>代码规范</li>
+                        <li>详细文档</li>
+                        <li>扩展接口</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tech-section">
+                <h2 class="tech-title">技术栈</h2>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="tech-name">Python</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-name">Flask</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-name">PostgreSQL</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-name">HTML5</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-name">CSS3</div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-name">JavaScript</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 
